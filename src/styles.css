@@ -1,0 +1,418 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #0f172a;
+  background: #f8fafc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+@layer base {
+  body {
+    @apply text-slate-950;
+    background:
+      radial-gradient(circle at 8% 12%, rgba(37, 99, 235, 0.11), transparent 28%),
+      radial-gradient(circle at 88% 8%, rgba(22, 163, 74, 0.12), transparent 28%),
+      radial-gradient(circle at 45% 88%, rgba(245, 158, 11, 0.08), transparent 30%),
+      linear-gradient(135deg, #f8fafc 0%, #eef6ff 48%, #f0fdf4 100%);
+  }
+
+  ::selection {
+    background: #dbeafe;
+    color: #2563eb;
+  }
+}
+
+@layer components {
+  .surface-card {
+    @apply rounded-2xl border border-white/70 backdrop-blur-xl transition-all duration-300 ease-out;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+  }
+
+  .surface-card-hover {
+    @apply hover:-translate-y-1 hover:border-blue-200;
+  }
+
+  .surface-card-hover:hover {
+    box-shadow: 0 0 34px rgba(37, 99, 235, 0.22);
+  }
+
+  .icon-tile {
+    @apply grid h-11 w-11 place-items-center rounded-2xl transition-transform duration-300 group-hover:scale-105;
+  }
+
+  .primary-action {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-2xl px-4 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg;
+    background: #2563eb;
+    box-shadow: 0 16px 36px rgba(37, 99, 235, 0.22);
+  }
+
+  .success-action {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-2xl px-4 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-green-700 hover:shadow-lg;
+    background: #16a34a;
+    box-shadow: 0 16px 36px rgba(22, 163, 74, 0.2);
+  }
+
+  .secondary-action {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-2xl border border-slate-200 px-4 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-sm;
+    background: #ffffff;
+    color: #0f172a;
+  }
+
+  .secondary-action:hover {
+    background: #f8fafc;
+  }
+
+  .opportunity-badge {
+    @apply rounded-2xl border border-amber-200 bg-amber-50 px-3 py-1 text-sm font-semibold text-amber-700;
+    box-shadow: 0 12px 30px rgba(245, 158, 11, 0.14);
+  }
+
+  .eyebrow {
+    @apply rounded-2xl px-3 py-1 text-sm font-medium;
+  }
+
+  .premium-shell {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .premium-shell::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -2;
+    background:
+      linear-gradient(90deg, rgba(37, 99, 235, 0.05) 1px, transparent 1px),
+      linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 70%);
+  }
+
+  .premium-shell::after {
+    content: "";
+    position: fixed;
+    inset: auto -8% -28% -8%;
+    height: 420px;
+    pointer-events: none;
+    z-index: -1;
+    background:
+      radial-gradient(circle at 22% 42%, rgba(37, 99, 235, 0.16), transparent 30%),
+      radial-gradient(circle at 70% 36%, rgba(22, 163, 74, 0.16), transparent 32%),
+      radial-gradient(circle at 50% 70%, rgba(245, 158, 11, 0.1), transparent 28%);
+    filter: blur(22px);
+  }
+
+  .glass-panel {
+    @apply rounded-2xl border border-white/60 bg-white/55 backdrop-blur-2xl;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+  }
+
+  .metric-glow {
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 24px 60px rgba(37, 99, 235, 0.08);
+  }
+
+  .live-dot {
+    @apply relative inline-flex h-2.5 w-2.5 rounded-full;
+    background: #16a34a;
+  }
+
+  .live-dot::after {
+    content: "";
+    @apply absolute inset-0 rounded-full;
+    background: #16a34a;
+    animation: live-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  .gradient-title {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(110deg, #0f172a 0%, #2563eb 46%, #16a34a 100%);
+  }
+
+  .urban-panel {
+    @apply rounded-2xl border border-slate-800 text-white;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.3), transparent 32%),
+      radial-gradient(circle at 78% 70%, rgba(22, 163, 74, 0.22), transparent 30%),
+      linear-gradient(135deg, #0f172a 0%, #111827 100%);
+  }
+
+  .motion-lane {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .motion-lane::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.16), transparent);
+    transform: translateX(-100%);
+    animation: lane-sweep 4.5s ease-in-out infinite;
+  }
+
+  .brand-mark::after {
+    content: "";
+    position: absolute;
+    inset: -35%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,.42), transparent);
+    transform: translateX(-120%) rotate(18deg);
+    animation: brand-shine 5s ease-in-out infinite;
+  }
+
+  .route-pattern {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .route-pattern::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 18% 32%, rgba(37, 99, 235, 0.18) 0 4px, transparent 5px),
+      radial-gradient(circle at 58% 48%, rgba(22, 163, 74, 0.18) 0 4px, transparent 5px),
+      radial-gradient(circle at 82% 24%, rgba(245, 158, 11, 0.15) 0 4px, transparent 5px),
+      linear-gradient(115deg, transparent 0 18%, rgba(37,99,235,.13) 18% 18.4%, transparent 18.4% 100%),
+      linear-gradient(28deg, transparent 0 42%, rgba(22,163,74,.12) 42% 42.4%, transparent 42.4% 100%);
+    opacity: .85;
+  }
+
+  .leaflet-container {
+    font-family: inherit;
+  }
+
+  .modern-leaflet-popup .leaflet-popup-content-wrapper {
+    @apply rounded-2xl border border-slate-200;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+  }
+
+  .modern-leaflet-popup .leaflet-popup-content {
+    margin: 10px;
+  }
+
+  .modern-leaflet-popup .leaflet-popup-tip {
+    @apply shadow-sm;
+  }
+
+  .opportunity-marker-wrapper {
+    background: transparent;
+    border: 0;
+  }
+
+  .opportunity-marker {
+    display: grid;
+    place-items: center;
+    border-width: 3px;
+    border-style: solid;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 16px 34px rgba(15, 23, 42, 0.22);
+    transition: transform 220ms ease, box-shadow 220ms ease;
+  }
+
+  .opportunity-marker:hover {
+    transform: scale(1.12);
+    box-shadow: 0 20px 42px rgba(15, 23, 42, 0.28);
+  }
+
+  .opportunity-marker span {
+    width: 42%;
+    height: 42%;
+    border-radius: 9999px;
+  }
+
+  .opportunity-marker-blue {
+    box-shadow: 0 0 0 8px rgba(37, 99, 235, 0.16), 0 16px 34px rgba(15, 23, 42, 0.22);
+  }
+
+  .opportunity-marker-green {
+    box-shadow: 0 0 0 8px rgba(22, 163, 74, 0.16), 0 16px 34px rgba(15, 23, 42, 0.22);
+  }
+
+  .opportunity-marker-yellow {
+    box-shadow: 0 0 0 8px rgba(245, 158, 11, 0.18), 0 16px 34px rgba(15, 23, 42, 0.22);
+  }
+
+  .opportunity-marker-red {
+    box-shadow: 0 0 0 8px rgba(239, 68, 68, 0.16), 0 16px 34px rgba(15, 23, 42, 0.22);
+  }
+
+  .heatmap-overlay {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: 450;
+    overflow: hidden;
+    mix-blend-mode: multiply;
+  }
+
+  .heat-zone {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(18px);
+    opacity: 0.72;
+    animation: heat-pulse 4.8s ease-in-out infinite;
+  }
+
+  .heat-zone-hot {
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.52) 0%, rgba(245, 158, 11, 0.22) 42%, transparent 72%);
+  }
+
+  .heat-zone-sales {
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.45) 0%, rgba(37, 99, 235, 0.2) 42%, transparent 72%);
+  }
+
+  .heat-zone-growth {
+    background: radial-gradient(circle, rgba(22, 163, 74, 0.46) 0%, rgba(22, 163, 74, 0.2) 42%, transparent 72%);
+  }
+
+  .heat-ring {
+    pointer-events: none;
+    position: absolute;
+    z-index: 455;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 9999px;
+    box-shadow: 0 0 32px rgba(37, 99, 235, 0.22);
+    animation: heat-ring 3.6s ease-in-out infinite;
+  }
+}
+
+@layer utilities {
+  .animate-soft-in {
+    animation: soft-in 520ms ease-out both;
+  }
+
+  .animate-rise-in {
+    animation: rise-in 620ms ease-out both;
+  }
+
+  .animate-delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .animate-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animate-delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .animate-float {
+    animation: float-soft 4.8s ease-in-out infinite;
+  }
+
+  .animate-count-pop {
+    animation: count-pop 720ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes soft-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.99);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes live-ping {
+    75%, 100% {
+      transform: scale(2.5);
+      opacity: 0;
+    }
+  }
+
+  @keyframes lane-sweep {
+    0%, 30% {
+      transform: translateX(-100%);
+    }
+    70%, 100% {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes float-soft {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes brand-shine {
+    0%, 45% {
+      transform: translateX(-130%) rotate(18deg);
+    }
+    72%, 100% {
+      transform: translateX(130%) rotate(18deg);
+    }
+  }
+
+  @keyframes count-pop {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.96);
+      filter: blur(2px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes heat-pulse {
+    0%, 100% {
+      transform: scale(0.96);
+      opacity: 0.58;
+    }
+    50% {
+      transform: scale(1.08);
+      opacity: 0.82;
+    }
+  }
+
+  @keyframes heat-ring {
+    0%, 100% {
+      transform: scale(0.94);
+      opacity: 0.42;
+    }
+    50% {
+      transform: scale(1.08);
+      opacity: 0.78;
+    }
+  }
+}
